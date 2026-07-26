@@ -35,15 +35,15 @@ function initOrderModule() {
   const orderedCategories = [...MENU_DATA.categories].sort((a, b) => a.order - b.order);
   state.activeCategory = state.activeCategory || orderedCategories[0]?.id || null;
 
-  renderCategoryChips();
-  renderProducts();
-  renderLandingMenus();
-  renderBanners();
-  renderCart();
-  syncCustomerForm();
-  syncOrderMetaControls();
-  syncOrderTypeFields();
-  restoreInitialAnchor();
+  runStartupStep(renderCategoryChips, 'categorías del pedido');
+  runStartupStep(renderProducts, 'productos del pedido');
+  runStartupStep(renderLandingMenus, 'productos de la página');
+  runStartupStep(renderBanners, 'carrusel de banners');
+  runStartupStep(renderCart, 'resumen del carrito');
+  runStartupStep(syncCustomerForm, 'datos del cliente');
+  runStartupStep(syncOrderMetaControls, 'controles de tipo de pedido');
+  runStartupStep(syncOrderTypeFields, 'campos de tipo de pedido');
+  runStartupStep(restoreInitialAnchor, 'ancla inicial');
 
   el.openOrderBtns.forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -156,9 +156,17 @@ function initOrderModule() {
   });
 }
 
+function runStartupStep(fn, label) {
+  try {
+    fn();
+  } catch (error) {
+    console.error(`No se pudo inicializar ${label}.`, error);
+  }
+}
+
 document.body.classList.add('js-enabled');
-initLandingEffects();
-initMenuRender();
-initOrderModule();
+runStartupStep(initLandingEffects, 'efectos visuales');
+runStartupStep(initMenuRender, 'interacciones del menú');
+runStartupStep(initOrderModule, 'módulo de pedido');
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

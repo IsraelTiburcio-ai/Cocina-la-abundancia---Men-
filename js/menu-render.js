@@ -178,7 +178,21 @@ export function renderProductCard(product, extraClass = '') {
 }
 
 function getOrderedBanners() {
-  return [...(MENU_DATA.banners || [])].sort(
+  const configuredBanners = Array.isArray(MENU_DATA.banners) ? MENU_DATA.banners : [];
+  const banners = configuredBanners.length
+    ? configuredBanners
+    : [
+        {
+          id: 'institutional',
+          title: 'Cocina La Abundancia',
+          subtitle: 'Sabor casero para comer aquí, llevar o pedir',
+          image: 'Portada.webp',
+          sort_order: 0,
+          target: { type: 'category', categoryId: MENU_DATA.categories?.[0]?.id || 'desayunos' },
+        },
+      ];
+
+  return [...banners].sort(
     (a, b) => Number(a.sort_order ?? a.order ?? 0) - Number(b.sort_order ?? b.order ?? 0)
   );
 }
@@ -394,7 +408,11 @@ export function openConfigSheet(product, trigger = document.activeElement) {
       const inputs = (group.options || [])
         .map((option) => {
           const inputType = group.type === 'multi' ? 'checkbox' : 'radio';
-          const priceText = option.priceDelta ? ` (+${formatCurrency(option.priceDelta)})` : ' (incluido)';
+          const priceText = option.priceDelta
+            ? ` (+${formatCurrency(option.priceDelta)})`
+            : option.included
+              ? ' (incluido)'
+              : '';
 
           return `
             <label class="option-row">
@@ -416,7 +434,11 @@ export function openConfigSheet(product, trigger = document.activeElement) {
         .join('');
 
       return `
-        <fieldset class="option-group">
+        <fieldset
+          class="option-group"
+          data-group-id="${group.id}"
+          ${group.dependsOn ? `data-depends-group="${group.dependsOn.groupId}" data-depends-options="${group.dependsOn.optionIds.join(',')}" hidden` : ''}
+        >
           <legend>${group.label}${group.required ? ' *' : ''}</legend>
           ${inputs}
         </fieldset>
@@ -425,6 +447,7 @@ export function openConfigSheet(product, trigger = document.activeElement) {
     .join('');
 
   el.configOptions.innerHTML = optionsHtml;
+  syncConfigOptionRules();
 
   lockBodyScroll();
   el.configSheet.hidden = false;
@@ -443,6 +466,70 @@ function updateConfigPrice() {
   const selectedModifiers = collectSelectedModifiers(product);
   const extras = selectedModifiers.reduce((sum, mod) => sum + (mod.priceDelta || 0), 0);
   el.configPrice.textContent = `Total: ${formatCurrency((product.basePrice + extras) * state.config.qty)}`;
+}
+
+function isDependentGroupActive(groupElement) {
+  const dependsGroup = groupElement.dataset.dependsGroup;
+  if (!dependsGroup) return true;
+
+  const optionIds = (groupElement.dataset.dependsOptions || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const checked = el.configOptions.querySelector(`input[data-group-id="${dependsGroup}"]:checked`);
+  return Boolean(checked && optionIds.includes(checked.value));
+}
+
+function syncDependentModifierGroups() {
+  el.configOptions.querySelectorAll('.option-group[data-depends-group]').forEach((groupElement) => {
+    const isActive = isDependentGroupActive(groupElement);
+    groupElement.hidden = !isActive;
+    groupElement.querySelectorAll('input').forEach((input) => {
+      input.disabled = !isActive;
+      if (!isActive) input.checked = false;
+    });
+  });
+}
+
+function syncBreakfastOptionRules() {
+  const beverageInputs = el.configOptions.querySelectorAll('input[data-group-id="des-bebida"]');
+  const beverageJuice = el.configOptions.querySelector('input[data-group-id="des-bebida"][value="jugo"]');
+  const complementJuice = el.configOptions.querySelector('input[data-group-id="des-fruta-jugo"][value="jugo"]');
+  const juiceAndFruit = el.configOptions.querySelector('input[data-group-id="des-fruta-jugo"][value="jugo-fruta"]');
+
+  if (!beverageInputs.length || !beverageJuice || !complementJuice || !juiceAndFruit) return;
+
+  beverageInputs.forEach((input) => {
+    input.disabled = false;
+  });
+  complementJuice.disabled = false;
+
+  if (juiceAndFruit.checked) {
+    beverageJuice.checked = true;
+    beverageInputs.forEach((input) => {
+      if (input.value !== 'jugo') {
+        input.checked = false;
+        input.disabled = true;
+      }
+    });
+    return;
+  }
+
+  if (beverageJuice.checked) {
+    complementJuice.checked = false;
+    complementJuice.disabled = true;
+    return;
+  }
+
+  if (complementJuice.checked) {
+    beverageJuice.checked = false;
+    beverageJuice.disabled = true;
+  }
+}
+
+function syncConfigOptionRules() {
+  syncBreakfastOptionRules();
+  syncDependentModifierGroups();
 }
 
 export function closeConfigSheet() {
@@ -467,13 +554,17 @@ function collectSelectedModifiers(product) {
   const result = [];
 
   (product.modifiers || []).forEach((group) => {
+    const groupElement = el.configOptions.querySelector(`.option-group[data-group-id="${group.id}"]`);
+    if (groupElement?.hidden) return;
+
     const inputs = el.configOptions.querySelectorAll(`input[name="mod-${group.id}"]:checked`);
     inputs.forEach((input) => {
+      const isBreakfastJuiceAndFruit = group.id === 'des-fruta-jugo' && input.value === 'jugo-fruta';
       result.push({
         groupId: group.id,
         groupLabel: group.label,
-        optionId: input.value,
-        label: input.dataset.optionLabel,
+        optionId: isBreakfastJuiceAndFruit ? 'fruta' : input.value,
+        label: isBreakfastJuiceAndFruit ? 'Fruta' : input.dataset.optionLabel,
         priceDelta: Number(input.dataset.optionPrice || 0),
       });
     });
@@ -487,6 +578,9 @@ function validateItemConfig(product, selectedModifiers) {
 
   for (const group of modifiers) {
     if (!group.required) continue;
+
+    const groupElement = el.configOptions.querySelector(`.option-group[data-group-id="${group.id}"]`);
+    if (groupElement?.hidden) continue;
 
     const hasSelection = selectedModifiers.some((entry) => entry.groupId === group.id);
     if (!hasSelection) {
@@ -518,7 +612,10 @@ export function handleAddConfiguredProduct() {
 
 export function initMenuRender() {
   setRenderCart(renderCart);
-  el.configOptions?.addEventListener('change', updateConfigPrice);
+  el.configOptions?.addEventListener('change', () => {
+    syncConfigOptionRules();
+    updateConfigPrice();
+  });
   installTouchScrollGuards();
 }
 

@@ -205,14 +205,7 @@ main {
 .hero {
   position: relative;
   min-height: clamp(420px, 70vh, 680px);
-  background-image: url("Portada.png");
-  background-image: image-set(
-    url("Portada.webp") type("image/webp"),
-    url("Portada.png") type("image/png")
-  );
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: #1f3527;
   overflow: hidden;
 }
 
@@ -220,13 +213,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(16, 24, 18, 0.16) 0%,
-      rgba(16, 24, 18, 0.08) 35%,
-      rgba(16, 24, 18, 0.2) 100%
-    );
+  background: transparent;
   pointer-events: none;
 }
 
@@ -256,10 +243,26 @@ main {
   box-shadow: var(--shadow-soft);
 }
 
+.hero-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .promo-track {
   position: relative;
   aspect-ratio: 16 / 7;
   min-height: 240px;
+}
+
+.hero-carousel .promo-track {
+  height: 100%;
+  min-height: 100%;
+  aspect-ratio: auto;
 }
 
 .promo-slide {
@@ -280,6 +283,7 @@ main {
 }
 
 .promo-slide.is-active {
+  z-index: 1;
   opacity: 1;
   pointer-events: auto;
 }
@@ -287,6 +291,7 @@ main {
 .promo-slide img {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -297,12 +302,13 @@ main {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(180deg, rgba(11, 22, 16, 0.08) 0%, rgba(11, 22, 16, 0.72) 100%);
 }
 
 .promo-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   gap: 0.18rem;
   max-width: min(520px, 86%);
@@ -329,6 +335,12 @@ main {
   align-items: center;
   gap: 0.45rem;
   pointer-events: none;
+}
+
+.hero-carousel .promo-controls {
+  left: max(1rem, calc((100vw - 1100px) / 2));
+  right: max(1rem, calc((100vw - 1100px) / 2));
+  bottom: clamp(1rem, 4vw, 2rem);
 }
 
 .promo-control,
