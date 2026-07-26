@@ -1,6 +1,10 @@
 export const el = {
   openOrderBtns: document.querySelectorAll('[data-order-trigger]'),
   landingProductGrids: document.querySelectorAll('[data-menu-category]'),
+  promoTrack: document.getElementById('promo-track'),
+  promoDots: document.getElementById('promo-dots'),
+  promoPrev: document.getElementById('promo-prev'),
+  promoNext: document.getElementById('promo-next'),
   announcement: document.getElementById('order-announcement'),
   orderBarMeta: document.getElementById('order-bar-meta'),
   orderSheet: document.getElementById('order-sheet'),

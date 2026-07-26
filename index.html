@@ -73,13 +73,13 @@
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       crossorigin=""
     />
-    <link rel="stylesheet" href="styles.css?v=20260708-2" />
+    <link rel="stylesheet" href="styles.css?v=20260726-1" />
     <script
       defer
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       crossorigin=""
     ></script>
-    <script type="module" src="js/main.js?v=20260708-2"></script>
+    <script type="module" src="js/main.js?v=20260726-1"></script>
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
@@ -647,6 +647,15 @@
     </header>
 
     <main>
+      <section class="promo-carousel reveal" aria-label="Promociones">
+        <div class="promo-track" id="promo-track"></div>
+        <div class="promo-controls" aria-label="Controles de promociones">
+          <button type="button" class="promo-control" id="promo-prev" aria-label="Promoción anterior">‹</button>
+          <div class="promo-dots" id="promo-dots"></div>
+          <button type="button" class="promo-control" id="promo-next" aria-label="Promoción siguiente">›</button>
+        </div>
+      </section>
+
       <section class="cta-section reveal">
         <article class="cta-card">
           <h2 class="cta-title">🍲 ¿Qué hay de comer hoy?</h2>
@@ -983,7 +992,7 @@
         <span class="order-step order-step-final" id="send-step"><span>4</span> Envía</span>
       </nav>
 
-      <div class="order-sheet-scroll" id="order-sheet-scroll">
+      <div class="order-sheet-scroll allow-scroll" id="order-sheet-scroll">
         <section class="order-panel is-active" data-panel="menu">
           <div class="category-chips" id="category-chips"></div>
           <div class="product-grid" id="product-grid"></div>
@@ -1116,7 +1125,7 @@
           ✕
         </button>
       </header>
-      <div class="config-body">
+      <div class="config-body allow-scroll">
         <p class="config-product-name" id="config-product-name"></p>
         <p class="config-product-price" id="config-product-price"></p>
         <div id="config-options"></div>
@@ -1151,7 +1160,7 @@
           ✕
         </button>
       </header>
-      <div class="map-picker-body">
+      <div class="map-picker-body allow-scroll">
         <p class="map-picker-help">
           Puedes tocar un punto en el mapa o moverlo y usar el centro para fijar tu ubicación.
         </p>

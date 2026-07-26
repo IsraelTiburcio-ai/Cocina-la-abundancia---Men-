@@ -7,6 +7,8 @@ import {
   renderCategoryChips,
   renderProducts,
   renderLandingMenus,
+  renderBanners,
+  handleBannerClick,
   renderCart,
   openOrderSheet,
   closeOrderSheet,
@@ -36,6 +38,7 @@ function initOrderModule() {
   renderCategoryChips();
   renderProducts();
   renderLandingMenus();
+  renderBanners();
   renderCart();
   syncCustomerForm();
   syncOrderMetaControls();
@@ -78,6 +81,10 @@ function initOrderModule() {
 
   el.productGrid?.addEventListener('click', handleProductAdd);
   el.landingProductGrids.forEach((grid) => grid.addEventListener('click', handleProductAdd));
+  el.promoTrack?.addEventListener('click', handleBannerClick);
+  el.promoDots?.addEventListener('click', handleBannerClick);
+  el.promoPrev?.addEventListener('click', handleBannerClick);
+  el.promoNext?.addEventListener('click', handleBannerClick);
 
   el.cartList?.addEventListener('click', (event) => {
     const plus = event.target.closest('button[data-cart-plus]');

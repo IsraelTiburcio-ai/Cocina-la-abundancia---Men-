@@ -181,6 +181,10 @@ export function formatScheduleLabel(availability) {
 }
 
 export function isProductAvailableNow(product) {
+  if (MENU_DATA?.settings?.enableAllMenuSectionsForTesting) {
+    return { available: true, label: '' };
+  }
+
   const availability = resolveAvailability(product?.availability);
 
   if (availability.mode === 'always') {

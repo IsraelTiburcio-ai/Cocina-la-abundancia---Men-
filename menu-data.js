@@ -1,5 +1,45 @@
+const BREAKFAST_MODIFIERS = [
+  {
+    id: 'des-bebida',
+    label: 'Bebida incluida',
+    type: 'single',
+    required: true,
+    options: [
+      { id: 'cafe', label: 'Café', priceDelta: 0, included: true },
+      { id: 'te', label: 'Té', priceDelta: 0, included: true },
+    ],
+  },
+  {
+    id: 'des-fruta-jugo',
+    label: 'Fruta o jugo incluido',
+    type: 'single',
+    required: true,
+    options: [
+      { id: 'fruta', label: 'Fruta', priceDelta: 0, included: true },
+      { id: 'jugo', label: 'Jugo', priceDelta: 0, included: true },
+    ],
+  },
+  {
+    id: 'des-extra',
+    label: 'Extras',
+    type: 'multi',
+    required: false,
+    options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
+  },
+];
+
 const MENU_DATA = {
   timezone: 'America/Mexico_City',
+  settings: {
+    enableAllMenuSectionsForTesting: true,
+    pendingConfiguration: [
+      'Precio exacto de la pancita',
+      'Precio adicional del chocolate caliente',
+      'Condiciones y precio de la birria',
+      'Si la fruta con yogur, miel o granola tiene costo adicional',
+    ],
+    breakfastFruitPendingOptions: ['Yogur', 'Miel y granola'],
+  },
   businessLocation: {
     lat: 19.27681612979457,
     lng: -99.17129268331983,
@@ -49,6 +89,32 @@ const MENU_DATA = {
     { id: 'bebidas', name: 'Bebidas', order: 5 },
     { id: 'postres', name: 'Postres', order: 6 },
   ],
+  banners: [
+    {
+      id: 'promo-pozole',
+      title: 'Pozole confirmado',
+      subtitle: '$100 · Viernes y sábado',
+      image: 'Menu-V2/Pozole y Pancita.png',
+      sort_order: 10,
+      target: { type: 'product', categoryId: 'pozole-pancita', productId: 'pozole' },
+    },
+    {
+      id: 'promo-quesadillas',
+      title: 'Quesadillas al gusto',
+      subtitle: 'Elige frita o al comal',
+      image: 'Menu-V2/Quesadillas.png',
+      sort_order: 20,
+      target: { type: 'product', categoryId: 'antojitos', productId: 'ant-quesadilla' },
+    },
+    {
+      id: 'general-cocina',
+      title: 'Cocina La Abundancia',
+      subtitle: 'Sabor casero para comer aquí, llevar o pedir',
+      image: 'Portada.webp',
+      sort_order: 100,
+      target: { type: 'category', categoryId: 'desayunos' },
+    },
+  ],
   products: [
     {
       id: 'des-chilaquiles',
@@ -57,15 +123,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-huevos-gusto',
@@ -74,15 +132,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-enchiladas-verdes',
@@ -91,15 +141,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-enmoladas',
@@ -108,15 +150,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-hotcakes',
@@ -125,15 +159,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-molletes',
@@ -142,15 +168,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-tacos-dorados',
@@ -159,15 +177,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
-      modifiers: [
-        {
-          id: 'des-extra',
-          label: 'Extras',
-          type: 'multi',
-          required: false,
-          options: [{ id: 'chocolate', label: 'Chocolate caliente', priceDelta: 10 }],
-        },
-      ],
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-pan-frances',
@@ -176,6 +186,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Nuevos platillos · Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-sandwich',
@@ -184,6 +195,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Nuevos platillos · Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-cuernitos',
@@ -192,6 +204,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Nuevos platillos · Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-sincronizadas',
@@ -200,6 +213,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Nuevos platillos · Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
+      modifiers: BREAKFAST_MODIFIERS,
     },
     {
       id: 'des-enfrijoladas',
@@ -208,6 +222,7 @@ const MENU_DATA = {
       basePrice: 70,
       description: 'Nuevos platillos · Incluye bebida y fruta o jugo',
       availability: { mode: 'always' },
+      modifiers: BREAKFAST_MODIFIERS,
     },
 
     {
@@ -552,7 +567,9 @@ const MENU_DATA = {
   ],
 };
 
-window.MENU_DATA = MENU_DATA;
+if (typeof window !== 'undefined') {
+  window.MENU_DATA = MENU_DATA;
+}
 
 export { MENU_DATA };
 export default MENU_DATA;

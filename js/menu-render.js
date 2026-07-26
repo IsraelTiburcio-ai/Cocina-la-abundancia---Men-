@@ -22,6 +22,8 @@ import {
 let lastOrderTrigger = null;
 let lastConfigTrigger = null;
 let pendingMapSelection = null;
+let activeBannerIndex = 0;
+let bannerTimer = null;
 
 export function setPendingMapSelection(value) {
   pendingMapSelection = value;
@@ -175,6 +177,118 @@ export function renderProductCard(product, extraClass = '') {
   `;
 }
 
+function getOrderedBanners() {
+  return [...(MENU_DATA.banners || [])].sort(
+    (a, b) => Number(a.sort_order ?? a.order ?? 0) - Number(b.sort_order ?? b.order ?? 0)
+  );
+}
+
+function showBanner(index) {
+  const banners = getOrderedBanners();
+  if (!el.promoTrack || !banners.length) return;
+
+  activeBannerIndex = (index + banners.length) % banners.length;
+  el.promoTrack.querySelectorAll('.promo-slide').forEach((slide, slideIndex) => {
+    slide.classList.toggle('is-active', slideIndex === activeBannerIndex);
+    slide.setAttribute('aria-hidden', slideIndex === activeBannerIndex ? 'false' : 'true');
+  });
+  el.promoDots?.querySelectorAll('button[data-banner-dot]').forEach((dot, dotIndex) => {
+    dot.classList.toggle('is-active', dotIndex === activeBannerIndex);
+    dot.setAttribute('aria-current', dotIndex === activeBannerIndex ? 'true' : 'false');
+  });
+}
+
+function startBannerTimer() {
+  window.clearInterval(bannerTimer);
+  const banners = getOrderedBanners();
+  if (banners.length < 2) return;
+  bannerTimer = window.setInterval(() => showBanner(activeBannerIndex + 1), 5200);
+}
+
+export function renderBanners() {
+  if (!el.promoTrack) return;
+
+  const banners = getOrderedBanners();
+  el.promoTrack.innerHTML = banners
+    .map(
+      (banner, index) => `
+        <button
+          type="button"
+          class="promo-slide ${index === 0 ? 'is-active' : ''}"
+          data-banner-index="${index}"
+          aria-hidden="${index === 0 ? 'false' : 'true'}"
+        >
+          <img src="${banner.image}" alt="" loading="${index === 0 ? 'eager' : 'lazy'}" />
+          <span class="promo-copy">
+            <strong>${banner.title}</strong>
+            <span>${banner.subtitle || ''}</span>
+          </span>
+        </button>
+      `
+    )
+    .join('');
+
+  if (el.promoDots) {
+    el.promoDots.innerHTML = banners
+      .map(
+        (_, index) => `
+          <button
+            type="button"
+            data-banner-dot="${index}"
+            class="${index === 0 ? 'is-active' : ''}"
+            aria-label="Ver promoción ${index + 1}"
+            aria-current="${index === 0 ? 'true' : 'false'}"
+          ></button>
+        `
+      )
+      .join('');
+  }
+
+  activeBannerIndex = 0;
+  startBannerTimer();
+}
+
+export function handleBannerClick(event) {
+  const dot = event.target.closest('button[data-banner-dot]');
+  if (dot) {
+    showBanner(Number(dot.dataset.bannerDot));
+    startBannerTimer();
+    return;
+  }
+
+  if (event.target.closest('#promo-prev')) {
+    showBanner(activeBannerIndex - 1);
+    startBannerTimer();
+    return;
+  }
+
+  if (event.target.closest('#promo-next')) {
+    showBanner(activeBannerIndex + 1);
+    startBannerTimer();
+    return;
+  }
+
+  const slide = event.target.closest('button[data-banner-index]');
+  if (!slide) return;
+
+  const banner = getOrderedBanners()[Number(slide.dataset.bannerIndex)];
+  const target = banner?.target;
+  if (!target?.categoryId) return;
+
+  state.activeCategory = target.categoryId;
+  renderCategoryChips();
+  renderProducts();
+  openOrderSheet('menu', slide);
+
+  if (target.productId) {
+    const product = MENU_DATA.products.find((entry) => entry.id === target.productId);
+    const availability = isProductAvailableNow(product);
+    if (product && availability.available && Array.isArray(product.modifiers) && product.modifiers.length) {
+      window.setTimeout(() => openConfigSheet(product, slide), 220);
+    }
+  }
+}
+
 export function handleProductAdd(event) {
   const addBtn = event.target.closest('button[data-add-product]');
   if (!addBtn) return;
@@ -272,7 +386,7 @@ export function openConfigSheet(product, trigger = document.activeElement) {
 
   el.configTitle.textContent = `Configurar ${product.name}`;
   el.configName.textContent = product.name;
-  el.configPrice.textContent = `Desde ${formatCurrency(product.basePrice)}`;
+  el.configPrice.textContent = `Total: ${formatCurrency(product.basePrice)}`;
   el.configQty.textContent = '1';
 
   const optionsHtml = (product.modifiers || [])
@@ -280,7 +394,7 @@ export function openConfigSheet(product, trigger = document.activeElement) {
       const inputs = (group.options || [])
         .map((option) => {
           const inputType = group.type === 'multi' ? 'checkbox' : 'radio';
-          const priceText = option.priceDelta ? ` (+${formatCurrency(option.priceDelta)})` : '';
+          const priceText = option.priceDelta ? ` (+${formatCurrency(option.priceDelta)})` : ' (incluido)';
 
           return `
             <label class="option-row">
@@ -323,6 +437,14 @@ export function openConfigSheet(product, trigger = document.activeElement) {
   });
 }
 
+function updateConfigPrice() {
+  const product = state.config.product;
+  if (!product) return;
+  const selectedModifiers = collectSelectedModifiers(product);
+  const extras = selectedModifiers.reduce((sum, mod) => sum + (mod.priceDelta || 0), 0);
+  el.configPrice.textContent = `Total: ${formatCurrency((product.basePrice + extras) * state.config.qty)}`;
+}
+
 export function closeConfigSheet() {
   el.configSheet.classList.remove('is-open');
   el.configBackdrop.classList.remove('is-open');
@@ -338,6 +460,7 @@ export function closeConfigSheet() {
 export function updateConfigQty(delta) {
   state.config.qty = Math.max(1, state.config.qty + delta);
   el.configQty.textContent = String(state.config.qty);
+  updateConfigPrice();
 }
 
 function collectSelectedModifiers(product) {
@@ -395,6 +518,7 @@ export function handleAddConfiguredProduct() {
 
 export function initMenuRender() {
   setRenderCart(renderCart);
+  el.configOptions?.addEventListener('change', updateConfigPrice);
   installTouchScrollGuards();
 }
 
