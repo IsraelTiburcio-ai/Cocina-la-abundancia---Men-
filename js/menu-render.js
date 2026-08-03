@@ -231,9 +231,10 @@ export function renderBanners() {
           class="promo-slide ${index === 0 ? 'is-active' : ''}"
           data-banner-index="${index}"
           aria-hidden="${index === 0 ? 'false' : 'true'}"
+          aria-label="${banner.title}${banner.subtitle ? ` · ${banner.subtitle}` : ''}"
         >
           <img src="${banner.image}" alt="" loading="${index === 0 ? 'eager' : 'lazy'}" />
-          <span class="promo-copy">
+          <span class="promo-copy" aria-hidden="true">
             <strong>${banner.title}</strong>
             <span>${banner.subtitle || ''}</span>
           </span>
