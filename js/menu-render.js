@@ -43,7 +43,19 @@ export function setLastConfigTrigger(el) {
 
 export function restoreInitialAnchor() {
   const anchorId = window.location.hash.slice(1);
-  if (!anchorId) return;
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  const isReload = navEntry?.type === 'reload';
+
+  if (!anchorId) {
+    requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0 }));
+    return;
+  }
+
+  if (isReload) {
+    history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0 }));
+    return;
+  }
 
   const scrollToAnchor = () => {
     document.getElementById(anchorId)?.scrollIntoView({ block: 'start' });
@@ -64,7 +76,6 @@ export function setActivePanel(panelName) {
     panel.classList.toggle('is-active', panel.dataset.panel === panelName);
   });
 
-  document.getElementById('send-step')?.classList.toggle('is-next', panelName === 'checkout');
   if (panelName === 'menu' && el.nextBtn) el.nextBtn.textContent = 'Ir al resumen';
   if (panelName === 'cart' && el.nextBtn) el.nextBtn.textContent = 'Ir a datos';
   if (panelName === 'checkout' && el.nextBtn) el.nextBtn.textContent = 'Volver al resumen';
@@ -428,7 +439,10 @@ export function openConfigSheet(product, trigger = document.activeElement) {
                 data-option-label="${option.label}"
                 data-option-price="${option.priceDelta || 0}"
               />
-              <span>${option.label}${priceText}</span>
+              <span class="option-copy">
+                <span>${option.label}${priceText}</span>
+                ${option.note ? `<small>${option.note}</small>` : ''}
+              </span>
             </label>
           `;
         })

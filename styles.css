@@ -1051,7 +1051,7 @@ footer small {
 .order-steps {
   padding: 0.6rem 0.95rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
 }
 
@@ -1076,8 +1076,7 @@ footer small {
   font-size: 0.68rem;
 }
 
-.order-step.is-active > span,
-.order-step-final.is-next > span {
+.order-step.is-active > span {
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -1085,20 +1084,6 @@ footer small {
   color: #fff;
   border-color: #2d5f43;
   background: linear-gradient(135deg, #2c5f43, #3f7a59);
-}
-
-.order-step-final {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  text-align: center;
-}
-
-.order-step-final.is-next {
-  color: #fff;
-  border-color: #268544;
-  background: #2c974e;
 }
 
 .order-sheet-scroll {
@@ -1611,10 +1596,26 @@ footer small {
   min-height: 44px;
   display: flex;
   gap: 0.42rem;
-  align-items: center;
+  align-items: flex-start;
   margin-top: 0.38rem;
   font-size: 0.84rem;
   color: #314f3f;
+}
+
+.option-row input {
+  margin-top: 0.18rem;
+}
+
+.option-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.option-copy small {
+  color: #607a69;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .config-qty {

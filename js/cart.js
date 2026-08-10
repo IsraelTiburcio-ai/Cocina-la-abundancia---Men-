@@ -1,5 +1,5 @@
 import { MENU_DATA } from '../menu-data.js';
-import { state, createItemId, persistState } from './state.js';
+import { state, createItemId, getProductPackagingAmount, persistState } from './state.js';
 import { resolveAvailability, isWithinSchedule } from './availability.js';
 import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js';
 
@@ -102,11 +102,19 @@ export function resolveShipping(currentState) {
 
 export function calculateTotals(currentState) {
   const subtotal = currentState.cartItems.reduce((sum, item) => sum + item.lineSubtotal, 0);
-  const totalQty = currentState.cartItems.reduce((sum, item) => sum + item.qty, 0);
 
-  const packagingAmount = Number(MENU_DATA.pricing?.packaging?.amount || 0);
   const needsPackaging = currentState.orderMeta.orderType !== 'local';
-  const packaging = needsPackaging ? packagingAmount * totalQty : 0;
+  const packaging = needsPackaging
+    ? currentState.cartItems.reduce(
+        (sum, item) => {
+          const itemPackaging = Number.isFinite(Number(item.packagingAmount))
+            ? Number(item.packagingAmount)
+            : getProductPackagingAmount(item.productId);
+          return sum + itemPackaging * item.qty;
+        },
+        0
+      )
+    : 0;
   const pickupCharge = currentState.orderMeta.orderType === 'pickup' ? getPickupChargeAmount() : 0;
   const shippingData = resolveShipping(currentState);
   const shippingNumeric = shippingData.shipping;
@@ -133,6 +141,7 @@ export function addItem(product, selectedModifiers = [], qty = 1) {
     name: product.name,
     qty,
     unitBase,
+    packagingAmount: getProductPackagingAmount(product),
     selectedModifiers,
     lineSubtotal: unitBase * qty,
   };

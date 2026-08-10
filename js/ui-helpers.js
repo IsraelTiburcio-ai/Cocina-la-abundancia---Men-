@@ -85,6 +85,6 @@ export function trapFocus(event, container) {
 
 export function restoreFocus(target) {
   if (target instanceof HTMLElement && target.isConnected && !target.disabled) {
-    target.focus();
+    target.focus({ preventScroll: true });
   }
 }

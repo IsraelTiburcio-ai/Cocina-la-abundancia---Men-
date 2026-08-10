@@ -36,17 +36,41 @@ export function createItemId(productId) {
   return `${productId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+export function findProductById(productId) {
+  return MENU_DATA.products.find((product) => product.id === productId) || null;
+}
+
+export function getProductPackagingAmount(productOrId) {
+  const product = typeof productOrId === 'string' ? findProductById(productOrId) : productOrId;
+  const packaging = MENU_DATA.pricing?.packaging || {};
+
+  if (!product) return Number(packaging.amount || 0);
+  if (Number.isFinite(Number(product.packagingAmount))) return Number(product.packagingAmount);
+
+  const productAmount = packaging.productAmounts?.[product.id];
+  if (Number.isFinite(Number(productAmount))) return Number(productAmount);
+
+  const categoryAmount = packaging.categoryAmounts?.[product.categoryId];
+  if (Number.isFinite(Number(categoryAmount))) return Number(categoryAmount);
+
+  return Number(packaging.amount || 0);
+}
+
 export function normalizeCartItems() {
   state.cartItems = state.cartItems
     .map((item) => {
       const qty = Number(item.qty) || 1;
       const unitBase = Number(item.unitBase) || 0;
+      const packagingAmount = Number.isFinite(Number(item.packagingAmount))
+        ? Number(item.packagingAmount)
+        : getProductPackagingAmount(item.productId);
 
       return {
         ...item,
         id: item.id || createItemId(item.productId || 'item'),
         qty,
         unitBase,
+        packagingAmount,
         selectedModifiers: Array.isArray(item.selectedModifiers) ? item.selectedModifiers : [],
         lineSubtotal: unitBase * qty,
       };
@@ -60,7 +84,6 @@ export function persistState() {
       version: STORAGE_VERSION,
       expiresAt: Date.now() + STORAGE_TTL_MS,
       data: {
-        activeCategory: state.activeCategory,
         cartItems: state.cartItems,
         customer: state.customer,
         orderMeta: state.orderMeta,
@@ -89,7 +112,6 @@ export function restoreState() {
       return;
     }
 
-    if (parsed.data?.activeCategory) state.activeCategory = parsed.data.activeCategory;
     if (Array.isArray(parsed.data?.cartItems)) state.cartItems = parsed.data.cartItems;
     if (parsed.data?.customer) state.customer = { ...state.customer, ...parsed.data.customer };
     if (parsed.data?.orderMeta) {

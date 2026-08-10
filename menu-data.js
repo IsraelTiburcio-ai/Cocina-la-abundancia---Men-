@@ -68,6 +68,14 @@ const MENU_DATA = {
       enabledFor: 'all_products',
       mode: 'per_item',
       amount: 10,
+      categoryAmounts: {
+        desayunos: 10,
+      },
+      productAmounts: {
+        pozole: 5,
+        pancita: 5,
+        birria: 5,
+      },
     },
     pickupCharge: {
       mode: 'fixed_per_order',
@@ -365,7 +373,19 @@ const MENU_DATA = {
       id: 'pancita',
       categoryId: 'pozole-pancita',
       name: 'Pancita',
-      basePrice: 100,
+      basePrice: 120,
+      availability: {
+        mode: 'schedule',
+        days: [5, 6],
+        start: '10:00',
+        end: '22:00',
+      },
+    },
+    {
+      id: 'birria',
+      categoryId: 'pozole-pancita',
+      name: 'Birria',
+      basePrice: 140,
       availability: {
         mode: 'schedule',
         days: [5, 6],
@@ -442,7 +462,12 @@ const MENU_DATA = {
           options: [
             { id: 'sencilla', label: 'Sencilla', priceDelta: 0 },
             { id: 'con-queso', label: 'Con queso', priceDelta: 5 },
-            { id: 'especial', label: 'Especial', priceDelta: 15 },
+            {
+              id: 'especial',
+              label: 'Especial',
+              priceDelta: 15,
+              note: '(Chicharrón, pastor, suadero y queso)',
+            },
           ],
         },
       ],
@@ -468,7 +493,7 @@ const MENU_DATA = {
             { id: 'sencillo', label: 'Sencillo', priceDelta: 0 },
             { id: 'guisado', label: 'Con guisado', priceDelta: 10 },
             { id: 'carne', label: 'De carne', priceDelta: 15 },
-            { id: 'especial', label: 'Especial', priceDelta: 20 },
+            { id: 'especial', label: 'Especial', priceDelta: 20, note: '(Suadero, pastor y queso)' },
           ],
         },
       ],
@@ -495,7 +520,7 @@ const MENU_DATA = {
             { id: 'guisado', label: 'Con guisado', priceDelta: 20 },
             { id: 'carne', label: 'De carne', priceDelta: 35 },
             { id: 'bistec', label: 'De bistec', priceDelta: 40 },
-            { id: 'especial', label: 'Especial', priceDelta: 50 },
+            { id: 'especial', label: 'Especial', priceDelta: 50, note: '(Suadero, pastor y queso)' },
           ],
         },
       ],
