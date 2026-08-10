@@ -39,8 +39,8 @@ const restaurant = {
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Zona de entrega local',
-    addressLocality: 'Toluca',
-    addressRegion: 'Estado de México',
+    addressLocality: 'Tlalpan',
+    addressRegion: 'CDMX',
     addressCountry: 'MX',
   },
   geo: {
