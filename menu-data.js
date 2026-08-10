@@ -112,7 +112,6 @@ const MENU_DATA = {
       },
     },
     { id: 'bebidas', name: 'Bebidas', order: 5 },
-    { id: 'postres', name: 'Postres', order: 6 },
   ],
   banners: [
     {
@@ -621,9 +620,6 @@ const MENU_DATA = {
     { id: 'beb-agua-1l', categoryId: 'bebidas', name: 'Agua de sabor 1L', basePrice: 40, availability: { mode: 'always' } },
     { id: 'beb-agua-500ml', categoryId: 'bebidas', name: 'Agua de sabor 1/2L', basePrice: 20, availability: { mode: 'always' } },
 
-    { id: 'post-flan', categoryId: 'postres', name: 'Flan', basePrice: 30, availability: { mode: 'always' } },
-    { id: 'post-pay-limon', categoryId: 'postres', name: 'Pay de limón', basePrice: 30, availability: { mode: 'always' } },
-    { id: 'post-cheesecake-oreo', categoryId: 'postres', name: 'Cheesecake de Oreo', basePrice: 30, availability: { mode: 'always' } },
   ],
 };
 

@@ -79,7 +79,7 @@
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       crossorigin=""
     ></script>
-    <script type="module" src="js/main.js?v=20260809-1"></script>
+    <script type="module" src="js/main.js?v=20260810-1"></script>
     <script type="application/ld+json">
 {
         "@context": "https://schema.org",
@@ -585,39 +585,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "@type": "MenuSection",
-                "name": "Postres",
-                "hasMenuItem": [
-                  {
-                    "@type": "MenuItem",
-                    "name": "Flan",
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "30",
-                      "priceCurrency": "MXN"
-                    }
-                  },
-                  {
-                    "@type": "MenuItem",
-                    "name": "Pay de limón",
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "30",
-                      "priceCurrency": "MXN"
-                    }
-                  },
-                  {
-                    "@type": "MenuItem",
-                    "name": "Cheesecake de Oreo",
-                    "offers": {
-                      "@type": "Offer",
-                      "price": "30",
-                      "priceCurrency": "MXN"
-                    }
-                  }
-                ]
               }
             ]
           }
@@ -646,7 +613,7 @@
           <a href="#carta">A la carta</a>
           <a href="#pozole">Pozole y pancita</a>
           <a href="#antojitos">Antojitos</a>
-          <a href="#bebidas-postres">Bebidas y postres</a>
+          <a href="#bebidas">Bebidas</a>
           <a href="#conocenos">Conócenos</a>
         </div>
         <button class="nav-order-btn" type="button" data-order-trigger>Realizar pedido</button>
@@ -863,43 +830,14 @@
         </details>
       </section>
 
-      <section class="menu-section reveal" id="bebidas-postres">
+      <section class="menu-section reveal" id="bebidas">
         <div class="section-head">
-          <h2>Bebidas y postres</h2>
+          <h2>Bebidas</h2>
           <p class="schedule">
             Disponibles <time datetime="00:00">todo</time> el día
           </p>
         </div>
-        <div class="landing-menu-groups">
-          <div>
-            <h3>Bebidas</h3>
-            <div class="landing-product-grid" data-menu-category="bebidas"></div>
-          </div>
-          <div>
-            <h3>Postres</h3>
-            <div class="landing-product-grid" data-menu-category="postres"></div>
-          </div>
-        </div>
-        <details class="visual-menu-details">
-          <summary>Ver menú visual</summary>
-          <div class="menu-visual">
-            <a
-              href="https://res.cloudinary.com/de7zwptxx/image/upload/f_auto,q_auto/v1775586796/Bebidas_y_Postres_ulq1nn.png"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="menu-visual-link"
-            >
-              <img
-                loading="lazy"
-                width="1024"
-                height="1536"
-                src="https://res.cloudinary.com/de7zwptxx/image/upload/f_auto,q_auto/v1775586796/Bebidas_y_Postres_ulq1nn.png"
-                alt="Menú visual de bebidas y postres"
-              />
-            </a>
-            <span class="visual-chip">Refrescos, aguas, flan, pay y cheesecake</span>
-          </div>
-        </details>
+        <div class="landing-product-grid" data-menu-category="bebidas"></div>
       </section>
 
       <section class="about-section reveal" id="conocenos">
