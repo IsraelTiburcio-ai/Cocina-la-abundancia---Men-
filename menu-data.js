@@ -91,7 +91,7 @@ const MENU_DATA = {
     { id: 'carta', name: 'Menú a la carta', order: 2 },
     {
       id: 'pozole-pancita',
-      name: 'Pozole y pancita',
+      name: 'Pozole, Pancita y Birria',
       order: 3,
       availability: {
         mode: 'schedule',
