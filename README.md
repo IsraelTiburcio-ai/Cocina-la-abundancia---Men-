@@ -1,26 +1,40 @@
-# Cocina La Abundancia — Deploy automático en GitHub Pages
+# Cocina La Abundancia
 
-## Cómo funciona el deploy automático
-- El sitio se publica automáticamente con GitHub Actions.
-- Cada `push` a la rama `main` dispara el workflow de deploy.
-- El workflow publica el sitio estático desde la raíz del proyecto.
-- Luego valida que carguen assets críticos (`Portada.png`, `styles.css`, `script.js`, `menu-data.js` y archivos de `Menu-V2`).
+Landing page estática para un restaurante mexicano, con catálogo interactivo y pedidos por WhatsApp.
 
-## Cómo actualizar promociones
-- Edita textos y secciones visibles en `index.html`.
-- Haz commit y push a `main`.
-- GitHub Pages publicará los cambios automáticamente.
+## Estructura
 
-## Cómo cambiar precios
-- Edita precios y disponibilidad en `menu-data.js`.
-- Haz commit y push a `main`.
-- El deploy corre solo y publica los cambios.
+- `index.html`: estructura, textos, SEO, JSON-LD y menús visuales.
+- `styles.css`: estilos globales.
+- `js/`: módulos JavaScript cargados directamente desde `index.html`.
+- `menu-data.js`: productos, categorías, precios, horarios y ubicación.
+- `Portada.png` y `Portada.webp`: imágenes del hero.
+- `robots.txt`, `sitemap.xml` y `.nojekyll`: archivos de publicación.
+- `scripts/`: herramientas de mantenimiento, como la generación de JSON-LD.
+- `archive/`: archivos históricos locales; no forma parte del sitio publicado.
 
-## Cómo cambiar imágenes
-- Reemplaza imágenes en la raíz o en `Menu-V2`.
-- Si cambian nombres, actualiza referencias en `index.html` y/o `styles.css`.
-- Haz commit y push a `main`.
+## Desarrollo local
 
-## Nota importante
-- Cualquier push a `main` publica cambios automáticamente.
-- Si GitHub Pages falla por acentos o espacios en nombres de archivos/rutas, la siguiente fase será normalizar nombres a ASCII y actualizar referencias.
+No hay build step ni dependencias de npm. Para previsualizar el sitio:
+
+```bash
+python3 -m http.server 8000
+```
+
+Después abre `http://localhost:8000`.
+
+El sitio necesita conexión a internet para Leaflet, Google Maps y las imágenes de Cloudinary.
+
+## Actualizaciones
+
+- Cambios de contenido y SEO: `index.html`.
+- Precios, disponibilidad o productos: `menu-data.js`.
+- Cambios visuales: `styles.css`.
+- Cambios de comportamiento: módulos dentro de `js/`.
+- Cambios en datos de menú o negocio: sincronizar también el JSON-LD inline de `index.html` usando `scripts/build-jsonld.mjs`.
+
+## Deploy
+
+Cada push a `main` ejecuta `.github/workflows/deploy.yml`. El workflow prepara un artefacto con únicamente los archivos necesarios para producción; la carpeta local `archive/` y la documentación no se publican.
+
+Sitio publicado: `https://israeltiburcio-ai.github.io/Cocina-la-abundancia---Men-/`

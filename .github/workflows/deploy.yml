@@ -29,10 +29,17 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare static site artifact
+        run: |
+          set -euo pipefail
+          mkdir -p _site/js
+          cp .nojekyll index.html menu-data.js Portada.png Portada.webp robots.txt sitemap.xml styles.css _site/
+          cp -R js/. _site/js/
+
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
@@ -67,25 +74,18 @@ jobs:
             "Portada.webp",
             "styles.css",
             "menu-data.js",
+            "js/availability.js",
+            "js/cart.js",
+            "js/checkout.js",
+            "js/dom.js",
             "js/main.js",
+            "js/map-picker.js",
+            "js/menu-render.js",
+            "js/navigation.js",
+            "js/state.js",
+            "js/ui-helpers.js",
+            "js/whatsapp.js",
           ]
-
-          v2_dir = None
-          for entry in os.listdir("."):
-            if os.path.isdir(entry) and "V2" in entry and entry.lower().startswith("menu"):
-              v2_dir = entry
-              break
-
-          if v2_dir is None:
-            print("No se encontró carpeta de Menú V2 en el repo", file=sys.stderr)
-            sys.exit(1)
-
-          for root, _, files in os.walk(v2_dir):
-            for fname in files:
-              if fname.startswith("."):
-                continue
-              rel = os.path.relpath(os.path.join(root, fname), ".").replace(os.sep, "/")
-              critical.append(rel)
 
           failed = []
           for rel in sorted(set(critical)):
