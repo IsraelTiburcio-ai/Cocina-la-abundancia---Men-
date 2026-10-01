@@ -234,6 +234,10 @@ export function renderBanners() {
   if (!el.promoTrack) return;
 
   const banners = getOrderedBanners();
+  const hasMultipleBanners = banners.length > 1;
+  if (el.promoPrev) el.promoPrev.hidden = !hasMultipleBanners;
+  if (el.promoNext) el.promoNext.hidden = !hasMultipleBanners;
+
   el.promoTrack.innerHTML = banners
     .map(
       (banner, index) => `
@@ -255,6 +259,7 @@ export function renderBanners() {
     .join('');
 
   if (el.promoDots) {
+    el.promoDots.hidden = !hasMultipleBanners;
     el.promoDots.innerHTML = banners
       .map(
         (_, index) => `

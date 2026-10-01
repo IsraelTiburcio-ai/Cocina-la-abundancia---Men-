@@ -113,50 +113,7 @@ const MENU_DATA = {
     },
     { id: 'bebidas', name: 'Bebidas', order: 5 },
   ],
-  banners: [
-    {
-      id: 'promo-tardeadas',
-      title: 'Viva México',
-      subtitle: 'Mañanitas, tardeadas y noches mexicanas',
-      image: 'https://res.cloudinary.com/de7zwptxx/image/upload/v1785731584/Tardeadas_qdk8vy.webp',
-      sort_order: 10,
-      target: { type: 'category', categoryId: 'a-la-carta' },
-    },
-    {
-      id: 'promo-cochinita-chiles',
-      title: 'Especiales mexicanos',
-      subtitle: 'Cochinita pibil y chiles en nogada',
-      image:
-        'https://res.cloudinary.com/de7zwptxx/image/upload/v1785731585/Cochinita_y_chiles_en_nogada_i8h0ab.webp',
-      sort_order: 20,
-      target: { type: 'category', categoryId: 'a-la-carta' },
-    },
-    {
-      id: 'promo-pambazos',
-      title: 'Antojitos patrios',
-      subtitle: 'Pambazos',
-      image: 'https://res.cloudinary.com/de7zwptxx/image/upload/v1785731586/Pambazos_wyckvo.webp',
-      sort_order: 30,
-      target: { type: 'category', categoryId: 'antojitos' },
-    },
-    {
-      id: 'promo-pozole-pancita-birria',
-      title: 'Promociones patrias',
-      subtitle: 'Pozole, pancita y birria',
-      image:
-        'https://res.cloudinary.com/de7zwptxx/image/upload/v1785731586/Pozole_pancita_birria_txjmut.webp',
-      sort_order: 40,
-      target: { type: 'category', categoryId: 'pozole-pancita' },
-    },
-    {
-      id: 'promo-tingas-pata',
-      title: 'Especiales por litro',
-      subtitle: 'Tinga de pollo, tinga de res y pata de res',
-      image: 'https://res.cloudinary.com/de7zwptxx/image/upload/v1785731586/Tingas_y_pata_ugkyub.webp',
-      sort_order: 50,
-      target: { type: 'category', categoryId: 'a-la-carta' },
-    },
-  ],
+  banners: [],
   products: [
     {
       id: 'des-chilaquiles',
