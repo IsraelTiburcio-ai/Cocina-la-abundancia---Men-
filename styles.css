@@ -304,6 +304,10 @@ main {
   opacity: 1;
 }
 
+.hero-carousel .promo-slide img[src^="aviso-"] {
+  object-fit: contain;
+}
+
 .promo-slide::after {
   content: "";
   position: absolute;
