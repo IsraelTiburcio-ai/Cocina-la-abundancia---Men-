@@ -1,4 +1,4 @@
-import { MENU_DATA } from '../menu-data.js';
+import { MENU_DATA } from '../menu-data.js?v=20261127-2';
 
 export const STORAGE_KEY = 'cla_order_state_v3';
 export const STORAGE_VERSION = 3;

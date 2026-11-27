@@ -1,8 +1,8 @@
-import { state, persistState } from './state.js';
-import { el } from './dom.js';
-import { getBusinessLocation, hasValidCoordinates } from './cart.js';
-import { lockBodyScroll, unlockBodyScroll, restoreFocus } from './ui-helpers.js';
-import { renderCart } from './menu-render.js';
+import { state, persistState } from './state.js?v=20261127-2';
+import { el } from './dom.js?v=20261127-2';
+import { getBusinessLocation, hasValidCoordinates } from './cart.js?v=20261127-2';
+import { lockBodyScroll, unlockBodyScroll, restoreFocus } from './ui-helpers.js?v=20261127-2';
+import { renderCart } from './menu-render.js?v=20261127-2';
 
 let locationMapInstance = null;
 let businessMapMarker = null;

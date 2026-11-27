@@ -1,8 +1,8 @@
-import { state, persistState } from './state.js';
-import { el } from './dom.js';
-import { calculateTotals } from './cart.js';
-import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js';
-import { setActivePanel } from './menu-render.js';
+import { state, persistState } from './state.js?v=20261127-2';
+import { el } from './dom.js?v=20261127-2';
+import { calculateTotals } from './cart.js?v=20261127-2';
+import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js?v=20261127-2';
+import { setActivePanel } from './menu-render.js?v=20261127-2';
 
 export function validateCheckout(currentState) {
   const errors = [];

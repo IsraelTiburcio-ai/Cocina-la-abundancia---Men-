@@ -1,7 +1,7 @@
-import { MENU_DATA } from '../menu-data.js';
-import { state, createItemId, getProductPackagingAmount, persistState } from './state.js';
-import { resolveAvailability, isWithinSchedule } from './availability.js';
-import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js';
+import { MENU_DATA } from '../menu-data.js?v=20261127-2';
+import { state, createItemId, getProductPackagingAmount, persistState } from './state.js?v=20261127-2';
+import { resolveAvailability, isWithinSchedule } from './availability.js?v=20261127-2';
+import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js?v=20261127-2';
 
 let renderCartRef = () => {};
 
