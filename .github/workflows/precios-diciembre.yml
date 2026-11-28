@@ -1,0 +1,82 @@
+name: Publicar precios de diciembre
+
+on:
+  schedule:
+    - cron: '0,10,20,30,40,50 6 1 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Comprobar fecha y PR revisada
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_APROBADO: b1026cf5f7b9da9f5efabe843aed714a50608843
+        run: |
+          set -euo pipefail
+          if [ "$(TZ=America/Mexico_City date +%F)" != '2026-12-01' ]; then
+            echo 'Fuera de la fecha autorizada'; exit 1
+          fi
+          pr=$(gh api "repos/$GH_REPO/pulls/2")
+          estado=$(printf '%s' "$pr" | jq -r '.state')
+          head=$(printf '%s' "$pr" | jq -r '.head.sha')
+          base=$(printf '%s' "$pr" | jq -r '.base.ref')
+          merged=$(printf '%s' "$pr" | jq -r '.merged')
+          if [ "$head" != "$HEAD_APROBADO" ] || [ "$base" != main ]; then
+            echo 'La PR cambió o su base no es main.'; exit 1
+          fi
+          if [ "$merged" = true ]; then
+            echo 'La PR ya está integrada; se reintenta el despliegue.'
+            echo 'integrada=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$estado" != open ]; then
+            echo 'La PR cambió o no está abierta sobre main.'; exit 1
+          fi
+          gh api --method PUT "repos/$GH_REPO/pulls/2/merge" -f sha="$HEAD_APROBADO" -f merge_method=merge
+          echo 'integrada=true' >> "$GITHUB_OUTPUT"
+
+      - name: Checkout de main actualizado
+        if: steps.merge.outputs.integrada == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Pages
+        if: steps.merge.outputs.integrada == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Preparar sitio
+        if: steps.merge.outputs.integrada == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p _site/js
+          cp .nojekyll index.html menu-data.js Portada.png Portada.webp aviso-horarios.webp aviso-precios.webp robots.txt sitemap.xml styles.css _site/
+          cp -R js/. _site/js/
+
+      - name: Subir artefacto
+        if: steps.merge.outputs.integrada == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar en GitHub Pages
+        if: steps.merge.outputs.integrada == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
