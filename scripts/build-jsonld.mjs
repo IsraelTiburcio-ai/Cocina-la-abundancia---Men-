@@ -17,7 +17,7 @@ writeFileSync(tmpPath, transformed);
 const mod = await import(tmpPath);
 const MENU_DATA = globalThis.__MENU_DATA__;
 
-const SITE_URL = 'https://israeltiburcio-ai.github.io/Cocina-la-abundancia---Men-/';
+const SITE_URL = 'https://cocinalaabundancia.com/';
 const PHONE = '+52-55-7334-2834';
 const FB_URL = 'https://www.facebook.com/groups/605911083537750';
 const MAPS_URL = 'https://maps.app.goo.gl/yn5CUeJiMqTZsL9v9';
