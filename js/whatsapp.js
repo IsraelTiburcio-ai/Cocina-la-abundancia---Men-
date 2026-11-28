@@ -1,9 +1,9 @@
-import { state } from './state.js?v=20261127-2';
-import { el } from './dom.js?v=20261127-2';
-import { calculateTotals } from './cart.js?v=20261127-2';
-import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js?v=20261127-2';
-import { setActivePanel } from './menu-render.js?v=20261127-2';
-import { validateCheckout } from './checkout.js?v=20261127-2';
+import { state } from './state.js?v=20261201-1';
+import { el } from './dom.js?v=20261201-1';
+import { calculateTotals } from './cart.js?v=20261201-1';
+import { formatCurrency, setHelper, announceStatus } from './ui-helpers.js?v=20261201-1';
+import { setActivePanel } from './menu-render.js?v=20261201-1';
+import { validateCheckout } from './checkout.js?v=20261201-1';
 
 export const ORDER_PHONE = '525573342834';
 

@@ -34,6 +34,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site/js
           cp .nojekyll index.html menu-data.js Portada.png Portada.webp aviso-horarios.webp aviso-precios.webp robots.txt sitemap.xml styles.css _site/
+          cp menu-desayunos-202612.webp menu-carta-202612.webp menu-pozole-202612.webp menu-antojitos-{1,2,3}-202612.webp _site/
           cp -R js/. _site/js/
 
       - name: Upload static site artifact

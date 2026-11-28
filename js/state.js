@@ -1,8 +1,9 @@
-import { MENU_DATA } from '../menu-data.js?v=20261127-2';
+import { MENU_DATA } from '../menu-data.js?v=20261201-1';
 
 export const STORAGE_KEY = 'cla_order_state_v3';
 export const STORAGE_VERSION = 3;
 export const STORAGE_TTL_MS = 24 * 60 * 60 * 1000;
+const PRICING_REVISION = '2026-12-01';
 
 export const DEFAULT_ORDER_META = {
   orderType: 'local',
@@ -82,6 +83,7 @@ export function persistState() {
   try {
     const payload = {
       version: STORAGE_VERSION,
+      pricingRevision: PRICING_REVISION,
       expiresAt: Date.now() + STORAGE_TTL_MS,
       data: {
         cartItems: state.cartItems,
@@ -112,7 +114,9 @@ export function restoreState() {
       return;
     }
 
-    if (Array.isArray(parsed.data?.cartItems)) state.cartItems = parsed.data.cartItems;
+    if (parsed.pricingRevision === PRICING_REVISION && Array.isArray(parsed.data?.cartItems)) {
+      state.cartItems = parsed.data.cartItems;
+    }
     if (parsed.data?.customer) state.customer = { ...state.customer, ...parsed.data.customer };
     if (parsed.data?.orderMeta) {
       state.orderMeta = {

@@ -1,4 +1,4 @@
-import { revealItems, nav, navToggle, navLinks, sections } from './dom.js?v=20261127-2';
+import { revealItems, nav, navToggle, navLinks, sections } from './dom.js?v=20261201-1';
 
 export function initLandingEffects() {
   if (!('IntersectionObserver' in window)) {
