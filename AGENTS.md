@@ -40,7 +40,7 @@ Landing page estática para un restaurante mexicano con catálogo interactivo y 
 
 ## Identificadores importantes
 
-- URL publicada: `https://israeltiburcio-ai.github.io/Cocina-la-abundancia---Men-/`
+- URL publicada: `https://cocinalaabundancia.com/`
 - Teléfono de pedidos: `525573342834`, con fuente principal en `js/whatsapp.js`.
 - Si cambia el teléfono, actualiza también los enlaces `wa.me` y el JSON-LD.
 - Mantén el `<title>` por debajo de 60 caracteres y la meta description por debajo de 160.

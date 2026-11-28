@@ -37,4 +37,4 @@ El sitio necesita conexión a internet para Leaflet, Google Maps y las imágenes
 
 Cada push a `main` ejecuta `.github/workflows/deploy.yml`. El workflow prepara un artefacto con únicamente los archivos necesarios para producción; la carpeta local `archive/` y la documentación no se publican.
 
-Sitio publicado: `https://israeltiburcio-ai.github.io/Cocina-la-abundancia---Men-/`
+Sitio publicado: `https://cocinalaabundancia.com/`
