@@ -471,7 +471,9 @@ const MENU_DATA = {
           options: [
             { id: 'sencillo', label: 'Sencillo', priceDelta: 0 },
             { id: 'guisado', label: 'Con guisado', priceDelta: 20 },
-            { id: 'carne', label: 'De carne', priceDelta: 30 },
+            { id: 'pastor', label: 'De pastor', priceDelta: 30 },
+            { id: 'suadero', label: 'De suadero', priceDelta: 30 },
+            { id: 'bistec', label: 'De bistec', priceDelta: 30 },
             { id: 'especial', label: 'Especial', priceDelta: 40, note: '(Suadero, pastor y queso)' },
           ],
         },
@@ -497,7 +499,8 @@ const MENU_DATA = {
           options: [
             { id: 'sencillo', label: 'Sencillo', priceDelta: 0 },
             { id: 'guisado', label: 'Con guisado', priceDelta: 20 },
-            { id: 'carne', label: 'De pastor o suadero', priceDelta: 40 },
+            { id: 'pastor', label: 'De pastor', priceDelta: 40 },
+            { id: 'suadero', label: 'De suadero', priceDelta: 40 },
             { id: 'bistec', label: 'De bistec', priceDelta: 60 },
             { id: 'especial', label: 'Especial', priceDelta: 60, note: '(Suadero, pastor y queso)' },
           ],
