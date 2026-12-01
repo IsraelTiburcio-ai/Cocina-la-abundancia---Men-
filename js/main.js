@@ -1,8 +1,8 @@
-import { MENU_DATA } from '../menu-data.js?v=20261127-2';
-import { state, restoreState, persistState } from './state.js?v=20261127-2';
-import { el } from './dom.js?v=20261127-2';
-import { trapFocus } from './ui-helpers.js?v=20261127-2';
-import { initLandingEffects } from './navigation.js?v=20261127-2';
+import { MENU_DATA } from '../menu-data.js?v=20261201-1';
+import { state, restoreState, persistState } from './state.js?v=20261201-1';
+import { el } from './dom.js?v=20261201-1';
+import { trapFocus } from './ui-helpers.js?v=20261201-1';
+import { initLandingEffects } from './navigation.js?v=20261201-1';
 import {
   renderCategoryChips,
   renderProducts,
@@ -21,11 +21,11 @@ import {
   handleAddConfiguredProduct,
   restoreInitialAnchor,
   initMenuRender,
-} from './menu-render.js?v=20261127-2';
-import { openMapModal, closeMapModal, confirmMapSelection, handleGeolocation } from './map-picker.js?v=20261127-2';
-import { syncCustomerForm, syncOrderMetaControls, syncOrderTypeFields } from './checkout.js?v=20261127-2';
-import { handleSendOrder } from './whatsapp.js?v=20261127-2';
-import { updateQty, removeItem } from './cart.js?v=20261127-2';
+} from './menu-render.js?v=20261201-1';
+import { openMapModal, closeMapModal, confirmMapSelection, handleGeolocation } from './map-picker.js?v=20261201-1';
+import { syncCustomerForm, syncOrderMetaControls, syncOrderTypeFields } from './checkout.js?v=20261201-1';
+import { handleSendOrder } from './whatsapp.js?v=20261201-1';
+import { updateQty, removeItem } from './cart.js?v=20261201-1';
 
 function initOrderModule() {
   if (!MENU_DATA || !el.orderSheet) return;

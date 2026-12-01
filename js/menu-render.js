@@ -1,6 +1,6 @@
-import { MENU_DATA } from '../menu-data.js?v=20261127-2';
-import { state, persistState } from './state.js?v=20261127-2';
-import { el } from './dom.js?v=20261127-2';
+import { MENU_DATA } from '../menu-data.js?v=20261201-1';
+import { state, persistState } from './state.js?v=20261201-1';
+import { el } from './dom.js?v=20261201-1';
 import {
   formatCurrency,
   setHelper,
@@ -8,7 +8,7 @@ import {
   unlockBodyScroll,
   restoreFocus,
   installTouchScrollGuards,
-} from './ui-helpers.js?v=20261127-2';
+} from './ui-helpers.js?v=20261201-1';
 import {
   addItem,
   updateQty,
@@ -17,7 +17,7 @@ import {
   isProductAvailableNow,
   hasValidCoordinates,
   setRenderCart,
-} from './cart.js?v=20261127-2';
+} from './cart.js?v=20261201-1';
 
 let lastOrderTrigger = null;
 let lastConfigTrigger = null;
