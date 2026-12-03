@@ -115,20 +115,6 @@ const MENU_DATA = {
   ],
   banners: [
     {
-      id: 'aviso-horarios',
-      title: 'Aviso importante de horarios',
-      subtitle: 'Viernes 27 de noviembre servicio de 9 a 5; sábado 28 y lunes 30 de noviembre sin servicio',
-      image: 'aviso-horarios.webp',
-      sort_order: 10,
-    },
-    {
-      id: 'aviso-precios',
-      title: 'Aviso importante de precios',
-      subtitle: 'A partir del 1 de diciembre nuestros precios tendrán un ajuste',
-      image: 'aviso-precios.webp',
-      sort_order: 20,
-    },
-    {
       id: 'institutional',
       title: 'Cocina La Abundancia',
       subtitle: 'Sabor casero para comer aquí, llevar o pedir',

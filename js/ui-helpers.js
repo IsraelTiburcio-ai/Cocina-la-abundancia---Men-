@@ -1,4 +1,4 @@
-import { el } from './dom.js?v=20261201-1';
+import { el } from './dom.js?v=20261202-1';
 
 let modalOpenDepth = 0;
 let lockedScrollY = 0;
