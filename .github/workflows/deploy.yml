@@ -32,9 +32,10 @@ jobs:
       - name: Prepare static site artifact
         run: |
           set -euo pipefail
-          mkdir -p _site/js
+          mkdir -p _site/js _site/images/menu
           cp .nojekyll index.html menu-data.js Portada.png Portada.webp aviso-horarios.webp aviso-precios.webp robots.txt sitemap.xml styles.css _site/
           cp -R js/. _site/js/
+          cp -R images/menu/. _site/images/menu/
 
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
@@ -75,6 +76,11 @@ jobs:
             "aviso-horarios.webp",
             "aviso-precios.webp",
             "styles.css",
+            "images/menu/desayunos.webp",
+            "images/menu/carta.webp",
+            "images/menu/pozole-pancita-birria.webp",
+            "images/menu/quesadillas-gorditas.webp",
+            "images/menu/tostadas-tacos-tortas.webp",
             "menu-data.js",
             "js/availability.js",
             "js/cart.js",
