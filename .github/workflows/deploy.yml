@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/js _site/images/menu
-          cp .nojekyll index.html menu-data.js Portada.png Portada.webp aviso-horarios.webp aviso-precios.webp robots.txt sitemap.xml styles.css _site/
+          cp .nojekyll index.html menu-data.js Portada.png Portada.webp favicon.png aviso-horarios.webp aviso-precios.webp robots.txt sitemap.xml styles.css _site/
           cp -R js/. _site/js/
           cp -R images/menu/. _site/images/menu/
 
@@ -73,6 +73,7 @@ jobs:
             "index.html",
             "Portada.png",
             "Portada.webp",
+            "favicon.png",
             "aviso-horarios.webp",
             "aviso-precios.webp",
             "styles.css",
